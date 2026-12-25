@@ -6,11 +6,13 @@ import InternetPaymentView from './components/InternetPaymentView';
 import EwalletPaymentView from './components/EwalletPaymentView';
 import HistoryView from './components/HistoryView';
 import PaymentModal from './components/PaymentModal';
+import ReceiptModal from './components/ReceiptModal';
 import { INITIAL_TRANSACTIONS } from './data/mockData';
 
 export default function App() {
   const [activePage, setActivePage] = useState('beranda'); // 'beranda' | 'pln' | 'internet' | 'ewallet' | 'riwayat'
   const [checkoutData, setCheckoutData] = useState(null);
+  const [receiptTx, setReceiptTx] = useState(null);
   const [transactions, setTransactions] = useState(INITIAL_TRANSACTIONS);
   const [nodesStatus, setNodesStatus] = useState({
     order: false,
@@ -90,7 +92,10 @@ export default function App() {
         )}
 
         {activePage === 'riwayat' && (
-          <HistoryView transactions={transactions} />
+          <HistoryView
+            transactions={transactions}
+            onViewReceipt={setReceiptTx}
+          />
         )}
       </main>
 
@@ -132,11 +137,19 @@ export default function App() {
           checkoutData={checkoutData}
           onClose={() => setCheckoutData(null)}
           onPaymentCompleted={fetchTransactions}
+          onViewReceipt={(tx) => {
+            setCheckoutData(null);
+            setReceiptTx(tx);
+          }}
           onViewHistory={() => {
             setCheckoutData(null);
             setActivePage('riwayat');
           }}
         />
+      )}
+
+      {receiptTx && (
+        <ReceiptModal transaction={receiptTx} onClose={() => setReceiptTx(null)} />
       )}
     </div>
   );

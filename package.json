@@ -9,6 +9,8 @@
     "dev:order": "node services/order-service/index.js",
     "dev:payment": "node services/payment-service/index.js",
     "dev:ppob": "node services/ppob-service/index.js",
+    "db:init": "node database/init.mjs",
+    "db:reset": "node database/init.mjs --fresh",
     "build": "vite build",
     "preview": "vite preview"
   },
@@ -17,6 +19,7 @@
     "cors": "^2.8.6",
     "express": "^5.3.0",
     "lucide-react": "^0.511.0",
+    "mysql2": "^3.27.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

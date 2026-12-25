@@ -1,6 +1,16 @@
 import express from 'express';
 import cors from 'cors';
 import crypto from 'node:crypto';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+try {
+  process.loadEnvFile(path.join(__dirname, '..', '..', '.env.local'));
+} catch {
+  // .env.local opsional; fallback ke environment variable / default
+}
 
 const PORT = Number(process.env.PAYMENT_SERVICE_PORT || 3002);
 const ORDER_WEBHOOK_URL =

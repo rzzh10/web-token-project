@@ -30,6 +30,10 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: () => '/health',
       },
+      '/uploads': {
+        target: 'http://localhost:3001',
+        changeOrigin: true,
+      },
     },
   },
 })

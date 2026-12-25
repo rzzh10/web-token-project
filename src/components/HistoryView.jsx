@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, ReceiptText } from 'lucide-react';
 import ServiceBadge from './ServiceBadge';
 import { formatRupiah } from '../data/mockData';
 
@@ -10,7 +10,15 @@ const FILTER_OPTIONS = [
   'E-Wallet',
 ];
 
-export default function HistoryView({ transactions }) {
+const STATUS_STYLES = {
+  Berhasil: { dot: 'bg-[#059669]', text: 'text-[#059669]' },
+  Dibayar: { dot: 'bg-[#1D4ED8]', text: 'text-[#1D4ED8]' },
+  Pending: { dot: 'bg-[#D97706]', text: 'text-[#B45309]' },
+  Gagal: { dot: 'bg-[#DC2626]', text: 'text-[#B91C1C]' },
+};
+const DEFAULT_STATUS_STYLE = { dot: 'bg-[#6B7280]', text: 'text-[#6B7280]' };
+
+export default function HistoryView({ transactions, onViewReceipt }) {
   const [filter, setFilter] = useState('Semua layanan');
 
   const filteredTransactions =
@@ -59,13 +67,14 @@ export default function HistoryView({ transactions }) {
               <th className="px-6 py-3">METODE</th>
               <th className="px-6 py-3">TOTAL</th>
               <th className="px-6 py-3">STATUS</th>
+              <th className="px-6 py-3 text-right">STRUK</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#E5E7EB] text-sm">
             {filteredTransactions.length === 0 ? (
               <tr>
                 <td
-                  colSpan={6}
+                  colSpan={7}
                   className="px-6 py-10 text-center text-xs text-[#6B7280]"
                 >
                   Belum ada transaksi untuk kategori ini.
@@ -95,10 +104,44 @@ export default function HistoryView({ transactions }) {
                     {formatRupiah(tx.total)}
                   </td>
                   <td className="whitespace-nowrap px-6 py-4">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#059669]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
+                    <span
+                      className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
+                        (STATUS_STYLES[tx.status] || DEFAULT_STATUS_STYLE).text
+                      }`}
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          (STATUS_STYLES[tx.status] || DEFAULT_STATUS_STYLE).dot
+                        }`}
+                      />
                       {tx.status}
                     </span>
+                  </td>
+                  <td className="whitespace-nowrap px-6 py-4 text-right">
+                    <div className="flex items-center justify-end gap-2">
+                      {tx.proofUrl && (
+                        <button
+                          type="button"
+                          onClick={() => onViewReceipt?.(tx)}
+                          title="Lihat bukti pembayaran"
+                          className="overflow-hidden rounded-lg border border-[#E5E7EB] transition-colors hover:border-[#059669]/60"
+                        >
+                          <img
+                            src={tx.proofUrl}
+                            alt="Bukti pembayaran"
+                            className="h-8 w-8 object-cover"
+                          />
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => onViewReceipt?.(tx)}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#D1D5DB] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#374151] transition-colors hover:border-[#059669]/50 hover:bg-[#ECFDF5] hover:text-[#059669]"
+                      >
+                        <ReceiptText className="h-3.5 w-3.5" />
+                        Lihat struk
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))

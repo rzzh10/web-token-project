@@ -9,7 +9,6 @@ dist-ssr/
 # Environment & Secrets
 .env
 .env.*
-!.env.example
 
 # Logs
 logs/
@@ -20,6 +19,9 @@ npm-debug.log*
 *.db
 *.sqlite
 *.sqlite3
+
+# Bukti pembayaran yang diunggah pengguna
+services/order-service/uploads/
 
 # OS / Editor
 .DS_Store

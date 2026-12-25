@@ -19,11 +19,6 @@ export default function InternetPaymentView({ onBack, onProceed }) {
   const suffix = cleanedId.length >= 4 ? cleanedId.slice(-4) : cleanedId || '----';
   const totalPayment = selectedProvider.baseBill + INTERNET_FEE;
 
-  const handleFillExample = () => {
-    setCustomerId('9076518');
-    setError('');
-  };
-
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!cleanedId || cleanedId.length < 5) {
@@ -101,20 +96,13 @@ export default function InternetPaymentView({ onBack, onProceed }) {
 
             {/* ID pelanggan */}
             <div>
-              <div className="mb-1.5 flex items-center justify-between">
+              <div className="mb-1.5">
                 <label
                   htmlFor="isp-customer"
                   className="text-xs font-semibold text-[#18181B]"
                 >
                   ID pelanggan
                 </label>
-                <button
-                  type="button"
-                  onClick={handleFillExample}
-                  className="rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-[11px] font-semibold text-[#059669] transition-colors hover:bg-[#BBF7D0]"
-                >
-                  Isi contoh
-                </button>
               </div>
               <input
                 id="isp-customer"

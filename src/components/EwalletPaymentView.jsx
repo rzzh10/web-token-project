@@ -18,11 +18,6 @@ export default function EwalletPaymentView({ onBack, onProceed }) {
   const activeAmount = customAmount ? parsedCustom : selectedPreset;
   const totalPayment = (activeAmount || 0) + EWALLET_FEE;
 
-  const handleFillExample = () => {
-    setPhone('081392707423');
-    setError('');
-  };
-
   const handleSubmit = (e) => {
     e.preventDefault();
     const cleanedPhone = phone.trim();
@@ -106,20 +101,13 @@ export default function EwalletPaymentView({ onBack, onProceed }) {
 
           {/* Nomor ponsel tujuan */}
           <div>
-            <div className="mb-1.5 flex items-center justify-between">
+            <div className="mb-1.5">
               <label
                 htmlFor="ewallet-phone"
                 className="text-xs font-semibold text-[#18181B]"
               >
                 Nomor ponsel tujuan
               </label>
-              <button
-                type="button"
-                onClick={handleFillExample}
-                className="rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-[11px] font-semibold text-[#059669] transition-colors hover:bg-[#BBF7D0]"
-              >
-                Isi contoh
-              </button>
             </div>
             <input
               id="ewallet-phone"
@@ -130,7 +118,7 @@ export default function EwalletPaymentView({ onBack, onProceed }) {
                 setPhone(e.target.value.replace(/\D/g, ''));
                 if (error) setError('');
               }}
-              placeholder="Contoh: 081234567890"
+              placeholder="Masukkan nomor ponsel"
               className="w-full rounded-xl border border-[#D1D5DB] bg-white px-3.5 py-2.5 text-sm text-[#18181B] placeholder:text-[#9CA3AF] transition-colors focus:border-[#059669] focus:outline-none focus:ring-2 focus:ring-[#059669]/15"
             />
           </div>

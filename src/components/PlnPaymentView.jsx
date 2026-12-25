@@ -13,11 +13,6 @@ export default function PlnPaymentView({ onBack, onProceed }) {
   const baseAmount = paymentType === 'prepaid' ? nominal : postpaidBill;
   const totalPayment = baseAmount + PLN_FEE;
 
-  const handleFillExample = () => {
-    setCustomerNumber(paymentType === 'prepaid' ? '14235678901' : '53821904412');
-    setError('');
-  };
-
   const handleSubmit = (e) => {
     e.preventDefault();
     const cleaned = customerNumber.trim();
@@ -99,20 +94,13 @@ export default function PlnPaymentView({ onBack, onProceed }) {
 
           {/* Nomor meter / ID pelanggan */}
           <div>
-            <div className="mb-1.5 flex items-center justify-between">
+            <div className="mb-1.5">
               <label
                 htmlFor="pln-customer"
                 className="text-xs font-semibold text-[#18181B]"
               >
                 Nomor meter / ID pelanggan
               </label>
-              <button
-                type="button"
-                onClick={handleFillExample}
-                className="rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-[11px] font-semibold text-[#059669] transition-colors hover:bg-[#BBF7D0]"
-              >
-                Isi contoh
-              </button>
             </div>
             <input
               id="pln-customer"

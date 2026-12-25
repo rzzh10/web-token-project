@@ -1,5 +1,15 @@
 import express from 'express';
 import cors from 'cors';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+try {
+  process.loadEnvFile(path.join(__dirname, '..', '..', '.env.local'));
+} catch {
+  // .env.local opsional; fallback ke environment variable / default
+}
 
 const PORT = Number(process.env.PPOB_SERVICE_PORT || 3003);
 const processedIdempotencyKeys = new Map();
